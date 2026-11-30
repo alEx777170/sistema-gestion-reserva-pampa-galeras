@@ -81,12 +81,15 @@ function generarBufferPdf({ reporte, filas, resumenEjecutivo, fechaGeneracion, p
   return new Promise((resolve, reject) => {
     try {
       const esHorizontal = reporte.orientacion !== 'portrait';
-      const doc = new PDFDocument({
+      const pageOpts = {
         size: 'A4',
         layout: esHorizontal ? 'landscape' : 'portrait',
         // Márgenes en 0 porque toda la maquetación y saltos de página se calculan manualmente;
         // evita que PDFKit inserte páginas en blanco automáticas al dibujar celdas o el pie de página.
-        margins: { top: 0, bottom: 0, left: 0, right: 0 },
+        margins: { top: 0, bottom: 0, left: 0, right: 0 }
+      };
+      const doc = new PDFDocument({
+        ...pageOpts,
         bufferPages: true,
         info: {
           Title: `${reporte.codigo} - ${reporte.titulo}`,
@@ -279,7 +282,7 @@ function generarBufferPdf({ reporte, filas, resumenEjecutivo, fechaGeneracion, p
           const rowH = Math.min(Math.max(maxTextH + 8, 17), 70);
 
           if (cursorY + rowH > bottomLimit) {
-            doc.addPage({ margins: { top: 0, bottom: 0, left: 0, right: 0 } });
+            doc.addPage(pageOpts);
             cursorY = dibujarEncabezadoContinuacion();
             cursorY = dibujarCabeceraTabla(cursorY);
           }
