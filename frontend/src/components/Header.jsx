@@ -28,6 +28,7 @@ export default function Header({ token, onLogout }) {
           <Link to="/hatos">Hatos</Link>
           <Link to="/asignaciones">Asignaciones</Link>
           <Link to="/areas">Áreas</Link>
+          <Link to="/reportes" className="nav-reportes">📑 Reportes</Link>
         </nav>
 
         <div className="header-actions">

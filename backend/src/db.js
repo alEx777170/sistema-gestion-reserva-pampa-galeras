@@ -35,7 +35,12 @@ function getPool() {
       poolMax: Number(process.env.DB_POOL_MAX) || 5,
       poolIncrement: 1,
       poolPingInterval: 60, // descarta conexiones que la ADB cerró por inactividad
-      queueTimeout: 20000   // si el pool está lleno, falla en 20 s en vez de colgarse
+      queueTimeout: 20000,  // si el pool está lleno, falla en 20 s en vez de colgarse
+      // El alias _high de Oracle ADB activa Parallel DML por defecto y puede lanzar
+      // ORA-12839 en transacciones OLTP o tablas temporales; se desactiva al iniciar sesión.
+      sessionCallback: (connection, requestedTag, cb) => {
+        connection.execute('ALTER SESSION DISABLE PARALLEL DML', [], () => cb());
+      }
     }).catch(err => { poolPromise = null; throw err; }); // reintenta en la siguiente petición
   }
   return poolPromise;

@@ -29,6 +29,7 @@ const reservasVisitaRouter = require('./routes/reservasVisita');
 const turistasRouter = require('./routes/turistas');
 const personalRouter = require('./routes/personal');
 const actividadPersonalRouter = require('./routes/actividadPersonal');
+const reportesRouter = require('./routes/reportes');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -66,6 +67,7 @@ app.use('/api/reservas-visita', reservasVisitaRouter);
 app.use('/api/turistas', turistasRouter);
 app.use('/api/personal', personalRouter);
 app.use('/api/asignaciones', actividadPersonalRouter);
+app.use('/api/reportes', reportesRouter);
 
 // ---------- Producción: servir frontend compilado ----------
 const frontendDist = path.join(__dirname, '../../frontend/dist');

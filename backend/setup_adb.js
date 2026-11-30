@@ -192,7 +192,7 @@ async function main() {
     `CREATE USER ${APP_USER} IDENTIFIED BY "${APP_PASS}"`,
     `create ${APP_USER}`);
   await run(cAdmin,
-    `GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE TO ${APP_USER}`,
+    `GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE, CREATE PROCEDURE, CREATE TRIGGER, CREATE TYPE TO ${APP_USER}`,
     `grants sistema ${APP_USER}`);
   await run(cAdmin, `GRANT UNLIMITED TABLESPACE TO ${APP_USER}`, `tablespace ${APP_USER}`);
 
@@ -328,6 +328,11 @@ COMMIT;
   }
 
   await cApp.close();
+
+  // Desplegar módulo PL/SQL, triggers, tablas temporales y datos históricos de reportes
+  const { desplegarPlsqlYDatos } = require('./deploy_plsql_adb');
+  await desplegarPlsqlYDatos();
+
   console.log('\n✓ Despliegue completado. El backend ya puede conectarse con ORACLE_USER=' + APP_USER);
 }
 

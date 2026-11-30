@@ -1,0 +1,62 @@
+================================================================
+  SISTEMA DE GESTIÓN — RESERVA NACIONAL PAMPA GALERAS
+  Desplegado en servidor gratuito con Oracle como base de datos
+================================================================
+
+INTEGRANTES
+-----------
+1. Chavez Chacon Alex Junior — Código: 23200155
+2. Mejia Parari, Dylan Jeremi — Código: 23200189
+3. Moreno Ormeño, Mateus Davis — Código: 23200037
+4. Quispe Sanchez, Rodrigo Omar — Código: 23200051
+5. Sánchez Herrera, Gadiel Said — Código: 23200209
+
+ENLACE AL SISTEMA
+-----------------
+URL:      https://pampa-galeras.onrender.com
+Panel:    misma URL (la SPA de React incluye el acceso de administración)
+Aviso:    el servidor es gratuito (Render Free) y se "duerme" tras ~15 min sin
+          visitas; la primera carga puede tardar hasta ~50 segundos. Si la
+          página tarda, esperar y recargar.
+
+
+CREDENCIALES PARA ACCEDER
+-------------------------
+Aplicación (panel de administración):
+  Usuario: admin
+  Contraseña: admin123
+
+Base de datos Oracle Autonomous Database (Oracle Cloud, región us-ashburn-1):
+  Usuario:       admin_rnpg
+  Contraseña:    AdminRNPG_2025*
+  Alias TNS:     vkczdham6nyr8ljv_high
+  Host:          adb.us-ashburn-1.oraclecloud.com
+  Puerto:        1522 (TCPS)
+  Service name:  g71523b10d5cea6_vkczdham6nyr8ljv_high.adb.oraclecloud.com
+  Esquema:       ADMIN_RNPG (todas las tablas del sistema)
+
+Nota: la ADB exige conexión segura con wallet (Wallet_*.zip). Para conectarse
+con SQL Developer / SQLcl se necesita ese wallet, que se entrega por mensaje al
+docente si lo solicita. Para usar el sistema NO hace falta: la aplicación web
+ya está conectada a la base de datos.
+
+
+TECNOLOGÍAS
+-----------
+- Frontend: React 18 + Vite + React Router + Axios
+- Backend: Node.js 20 + Express + node-oracledb (modo thick con Instant Client) + PDFKit
+- Base de datos: Oracle Autonomous Database 26ai (SQL, PL/SQL, Triggers, GTT, Procedimientos y Funciones)
+- Empaquetado: Docker (imagen multi-etapa: Vite + Express) + docker-compose
+- Servidor: Render.com (plan Free, servicio web construido desde Dockerfile)
+- Despliegue de BD: script automático backend/setup_adb.js (adaptado a ADB)
+
+
+DESPLIEGUE (resumen)
+--------------------
+1. El esquema se cargó en la ADB con:  cd backend && node setup_adb.js
+2. El sistema está desplegado en Render desde el Dockerfile de la raíz;
+   la conexión a la ADB usa el wallet inyectado como variable WALLET_B64.
+3. Detalle completo: ver DESPLIEGUE.md en la raíz del proyecto.
+
+Repositorio: https://github.com/alEx777170/sistema-gestion-reserva-pampa-galeras
+================================================================
