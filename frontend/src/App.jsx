@@ -16,7 +16,6 @@ import Asignaciones from './pages/Asignaciones'
 import Reportes from './pages/Reportes'
 import Admin from './pages/Admin'
 import ProtectedRoute from './components/ProtectedRoute'
-import './app.css'
 
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem('rnpg_token') || '')

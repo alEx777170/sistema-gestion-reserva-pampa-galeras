@@ -204,9 +204,9 @@ async function main() {
   await cAdmin.close();
 
   // ---------------------------------------------------------------
-  // PASO 2: transformar proyecto_completo.sql -> SQL para ADB
+  // PASO 2: transformar proyecto_completo.sql -> SQL en memoria para ADB
   // ---------------------------------------------------------------
-  console.log('[3/5] Generando proyecto_adb.sql (adaptado para ADB)...');
+  console.log('[3/5] Adaptando esquema SQL para Oracle ADB...');
   const original = fs.readFileSync(path.join(__dirname, '..', 'proyecto_completo.sql'), 'utf8');
 
   // Se analiza cada sentencia COMPLETA (no cada línea): así un CREATE USER
@@ -295,9 +295,7 @@ COMMIT;
 `;
 
   const sqlFinal = sqlLimpio + '\n' + grants;
-  const destino = path.join(__dirname, '..', 'proyecto_adb.sql');
-  fs.writeFileSync(destino, sqlFinal, 'utf8');
-  console.log(`   ✓ Escrito: ${destino}\n`);
+  console.log(`   ✓ Sentencias SQL adaptadas en memoria (${conservadas.length} bloques)\n`);
 
   // ---------------------------------------------------------------
   // PASO 3: ejecutar el SQL como admin_rnpg

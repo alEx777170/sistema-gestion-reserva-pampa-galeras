@@ -219,14 +219,15 @@ directamente a los usuarios en lugar de vía roles como en la versión local.
 | `docker-compose.yml` | Un solo servicio `app` en el puerto 4000, volumen para fotos |
 | `.dockerignore` | Excluye `node_modules`, `dist`, `.env` y `uploads` del build |
 | `backend/.env.example` | Plantilla de variables (copiar a `backend/.env`) |
-| `backend/setup_adb.js` | Despliegue automático del esquema en la ADB |
-| `backend/test_adb.js` | Diagnóstico de conectividad con la ADB |
-| `backend/retry_adb.js` | Reintenta la conexión cada 20 s (15 min) |
+| `backend/setup_adb.js` | Despliegue completo desde cero en la ADB (esquema + PL/SQL + datos) |
+| `backend/deploy_plsql_adb.js` | Despliegue aditivo de triggers, GTT, vistas, funciones y SP PL/SQL |
+| `plsql_reportes_control.sql` | Disparadores, tablas temporales, vistas, tipos, funciones y procedimientos |
+| `datos_historicos_reportes.sql` | Categorización UICN y datos históricos multi-anuales (2022–2026) |
 | `backend/entrypoint.sh` | Instala el wallet desde WALLET_B64 al arrancar en Render |
 | `scripts/gen_wallet_b64.ps1` | Genera `wallet_b64.txt` para la variable de Render |
 | `render.yaml` | Configuración del servicio en Render (plan Free) |
 | `backend/wallet/` | Wallet de la ADB (TCPS 1522 + mTLS; no se sube al repo) |
-| `ENTREGA.txt` | Integrantes, enlace y credenciales (para el docente) |
+| `ENTREGA - GRUPO 03.txt` | Integrantes, enlace y credenciales (para el docente) |
 
 ---
 
@@ -240,7 +241,7 @@ respondió pero **el servicio de la base aún no está registrado**:
 
 - **Causa habitual:** la ADB se reinició o despertó de modo suspendido; el
   estado "Available" en la consola aparece antes de que el servicio esté listo.
-  Esperar 5-15 min y reintentar (`node backend/retry_adb.js` reintenta solo).
+  Esperar 5-15 min y volver a conectar.
 - **Otra causa:** acceso por IP restringido. En la consola de la ADB, revisar
   que esté activado **Secure Access from Everywhere** (o que la IP pública
   actual esté en la lista permitida).
