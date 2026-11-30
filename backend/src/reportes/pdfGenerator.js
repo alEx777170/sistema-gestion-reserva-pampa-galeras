@@ -84,7 +84,9 @@ function generarBufferPdf({ reporte, filas, resumenEjecutivo, fechaGeneracion, p
       const doc = new PDFDocument({
         size: 'A4',
         layout: esHorizontal ? 'landscape' : 'portrait',
-        margins: { top: 34, bottom: 38, left: 34, right: 34 },
+        // Márgenes en 0 porque toda la maquetación y saltos de página se calculan manualmente;
+        // evita que PDFKit inserte páginas en blanco automáticas al dibujar celdas o el pie de página.
+        margins: { top: 0, bottom: 0, left: 0, right: 0 },
         bufferPages: true,
         info: {
           Title: `${reporte.codigo} - ${reporte.titulo}`,
@@ -257,20 +259,27 @@ function generarBufferPdf({ reporte, filas, resumenEjecutivo, fechaGeneracion, p
             return formatearCelda(val, col.format);
           });
 
-          // Medir altura máxima de la fila
-          doc.font('Helvetica').fontSize(7.5);
+          // Medir altura máxima de la fila con la misma fuente exacta con que se dibuja cada columna
           let maxTextH = 10;
           for (let c = 0; c < colDefs.length; c++) {
+            const col = colDefs[c];
+            if (col.format === 'badge') {
+              doc.font('Helvetica-Bold').fontSize(7.2);
+            } else if (col.format === 'currency') {
+              doc.font('Helvetica-Bold').fontSize(7.5);
+            } else {
+              doc.font('Helvetica').fontSize(7.5);
+            }
             const h = doc.heightOfString(textos[c], {
-              width: Math.max(colDefs[c].width - 8, 16),
-              align: colDefs[c].align || 'left'
+              width: Math.max(col.width - 8, 16),
+              align: col.align || 'left'
             });
             if (h > maxTextH) maxTextH = h;
           }
           const rowH = Math.min(Math.max(maxTextH + 8, 17), 70);
 
           if (cursorY + rowH > bottomLimit) {
-            doc.addPage();
+            doc.addPage({ margins: { top: 0, bottom: 0, left: 0, right: 0 } });
             cursorY = dibujarEncabezadoContinuacion();
             cursorY = dibujarCabeceraTabla(cursorY);
           }
@@ -324,7 +333,8 @@ function generarBufferPdf({ reporte, filas, resumenEjecutivo, fechaGeneracion, p
       const range = doc.bufferedPageRange();
       for (let i = 0; i < range.count; i++) {
         doc.switchToPage(range.start + i);
-        const footY = pageH - 28;
+        doc.page.margins.bottom = 0;
+        const footY = pageH - 26;
         doc.save();
         doc.moveTo(marginL, footY - 4).lineTo(marginL + contentW, footY - 4).lineWidth(0.5).stroke('#cbd5e1');
         doc.restore();
@@ -334,7 +344,7 @@ function generarBufferPdf({ reporte, filas, resumenEjecutivo, fechaGeneracion, p
             'Reserva Nacional Pampa Galeras Bárbara D\'Achille — Curso: Administración de Base de Datos (Oracle SQL & PL/SQL)',
             marginL,
             footY,
-            { width: contentW - 120, align: 'left', lineBreak: false }
+            { width: contentW - 120, height: 12, align: 'left', lineBreak: false }
           );
 
         doc.fillColor('#334155').font('Helvetica-Bold').fontSize(7.5)
@@ -342,7 +352,7 @@ function generarBufferPdf({ reporte, filas, resumenEjecutivo, fechaGeneracion, p
             `Página ${i + 1} de ${range.count}`,
             marginL + contentW - 110,
             footY,
-            { width: 110, align: 'right', lineBreak: false }
+            { width: 110, height: 12, align: 'right', lineBreak: false }
           );
       }
 
