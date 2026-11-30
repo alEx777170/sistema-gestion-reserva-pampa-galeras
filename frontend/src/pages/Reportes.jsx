@@ -5,33 +5,29 @@ const CATEGORIAS = [
   {
     id: 'basicos',
     titulo: 'Reportes Básicos',
-    meta: '10 requeridos',
+    etiqueta: 'SQL • 1 Tabla',
     detalle: '1 tabla + funciones SQL',
-    icono: '📄',
     clase: 'cat-basicos'
   },
   {
     id: 'especificos',
     titulo: 'Reportes Específicos',
-    meta: '10 requeridos',
+    etiqueta: 'SQL • Multitabla',
     detalle: 'Multitabla + lógica específica',
-    icono: '📊',
     clase: 'cat-especificos'
   },
   {
     id: 'complejos',
     titulo: 'Reportes Complejos',
-    meta: '10 requeridos',
+    etiqueta: 'PL/SQL',
     detalle: 'PL/SQL: SP, Funciones y controles',
-    icono: '⚙️',
     clase: 'cat-complejos'
   },
   {
     id: 'control',
     titulo: 'Reportes de Control',
-    meta: '5 requeridos',
+    etiqueta: 'Auditoría',
     detalle: 'Triggers + GTT + Vistas + SP',
-    icono: '🛡️',
     clase: 'cat-control'
   }
 ]
@@ -190,7 +186,7 @@ export default function Reportes() {
   return (
     <div className="page reportes-page">
       <div className="page-header reportes-header">
-        <h1>📑 Módulo Central de Reportes PDF</h1>
+        <h1>Módulo Central de Reportes PDF</h1>
         <p className="muted">
           35 reportes oficiales generados en tiempo real desde Oracle Database con visor PDF incrustado y opción de descarga directa.
         </p>
@@ -212,7 +208,7 @@ export default function Reportes() {
               onClick={() => cambiarCategoria(cat.id)}
             >
               <div className="reporte-cat-top">
-                <span className="reporte-cat-icon">{cat.icono}</span>
+                <span className="reporte-cat-tag">{cat.etiqueta}</span>
                 <span className="reporte-cat-count">{conteoPorCat[cat.id] || 0}</span>
               </div>
               <div className="reporte-cat-title">{cat.titulo}</div>
@@ -228,7 +224,7 @@ export default function Reportes() {
           <div className="reportes-search-box">
             <input
               type="search"
-              placeholder="🔍 Filtrar por código, título, PL/SQL, trigger..."
+              placeholder="Filtrar por código, título, PL/SQL, trigger..."
               value={busqueda}
               onChange={e => setBusqueda(e.target.value)}
             />
@@ -301,7 +297,7 @@ export default function Reportes() {
                   <p className="reporte-subtitulo">{seleccionado.subtitulo}</p>
 
                   <div className="reporte-tecnica-box">
-                    <strong> Objetos y Controles BD:</strong> {seleccionado.tecnicaBd}
+                    <strong>Objetos y Controles BD:</strong> {seleccionado.tecnicaBd}
                   </div>
 
                   {infoDatos && infoDatos.resumenEjecutivo && (
@@ -339,14 +335,14 @@ export default function Reportes() {
                     download
                     className="btn btn-primary reporte-btn-download"
                   >
-                    ⬇ Descargar PDF ({seleccionado.codigo})
+                    Descargar PDF ({seleccionado.codigo})
                   </a>
                   <button
                     type="button"
                     onClick={regenerarPdf}
                     className="btn btn-secondary"
                   >
-                    🔄 Regenerar PDF en vivo
+                    Regenerar PDF en vivo
                   </button>
                   <a
                     href={pdfNuevaPestanaUrl}
@@ -354,7 +350,7 @@ export default function Reportes() {
                     rel="noopener noreferrer"
                     className="btn btn-outline-light"
                   >
-                    ↗ Abrir en pestaña nueva
+                    Abrir en pestaña nueva
                   </a>
                 </div>
               </div>

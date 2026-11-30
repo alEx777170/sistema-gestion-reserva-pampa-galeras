@@ -94,20 +94,6 @@ body {
   font-size: 14px;
 }
 
-.nav a.nav-reportes {
-  background: rgba(5, 150, 105, 0.16);
-  border: 1px solid rgba(5, 150, 105, 0.5);
-  color: #34d399;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-weight: 600;
-}
-
-.nav a.nav-reportes:hover {
-  background: var(--primary);
-  color: #ffffff;
-}
-
 .nav a {
   color: var(--text-muted);
   text-decoration: none;
@@ -1708,8 +1694,16 @@ body {
   align-items: center;
 }
 
-.reporte-cat-icon {
-  font-size: 24px;
+.reporte-cat-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 4px;
 }
 
 .reporte-cat-count {

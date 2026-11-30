@@ -11,7 +11,7 @@ export default function Home() {
           <div className="hero-buttons">
             <Link to="/animales" className="btn btn-primary">Explorar Animales</Link>
             <Link to="/especies" className="btn btn-secondary">Ver Especies</Link>
-            <Link to="/reportes" className="btn btn-primary">📑 Módulo de Reportes PDF</Link>
+            <Link to="/reportes" className="btn btn-primary">Módulo de Reportes PDF</Link>
           </div>
         </div>
         <img src="/images/imagen de fondo primera parte.jpeg" alt="Reserva" className="hero-image" />
