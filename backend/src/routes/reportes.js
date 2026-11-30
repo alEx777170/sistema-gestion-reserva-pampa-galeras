@@ -9,7 +9,7 @@ const express = require('express');
 const router = express.Router();
 const oracledb = require('oracledb');
 const { getConnection } = require('../db');
-const { REPORTES, obtenerReporte } = require('../reportes/catalogoReportes');
+const { REPORTES, obtenerReporte, resolverTituloReporte } = require('../reportes/catalogoReportes');
 const { generarBufferPdf } = require('../reportes/pdfGenerator');
 
 const OBJ = { outFormat: oracledb.OUT_FORMAT_OBJECT, autoCommit: false };
@@ -136,10 +136,11 @@ router.get('/:codigo/datos', async (req, res) => {
   }
   try {
     const { filas, resumenEjecutivo, parametrosUsados } = await ejecutarReporte(reporte, req.query);
+    const tituloFinal = resolverTituloReporte(reporte, parametrosUsados);
     res.json({
       ok: true,
       codigo: reporte.codigo,
-      titulo: reporte.titulo,
+      titulo: tituloFinal,
       subtitulo: reporte.subtitulo,
       categoria: reporte.categoria,
       categoriaLabel: reporte.categoriaLabel,
@@ -169,15 +170,19 @@ router.get('/:codigo/pdf', async (req, res) => {
   try {
     const { filas, resumenEjecutivo, parametrosUsados } = await ejecutarReporte(reporte, req.query);
     const fechaGeneracion = fechaHoraPeru();
+    const reporteRender = {
+      ...reporte,
+      titulo: resolverTituloReporte(reporte, parametrosUsados)
+    };
     const pdfBuffer = await generarBufferPdf({
-      reporte,
+      reporte: reporteRender,
       filas,
       resumenEjecutivo,
       fechaGeneracion,
       parametrosUsados
     });
 
-    const filename = nombreArchivoPdf(reporte);
+    const filename = nombreArchivoPdf(reporteRender);
     const disposicion = req.query.download === '1' || req.query.download === 'true' ? 'attachment' : 'inline';
 
     res.setHeader('Content-Type', 'application/pdf');

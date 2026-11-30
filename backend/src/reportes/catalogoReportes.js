@@ -885,7 +885,7 @@ const REPORTES = [
     tipoEjecucion: 'plsql',
     procedimiento: 'sp_rep_complejo_01',
     parametros: [
-      { nombre: 'anios', label: 'Horizonte (años)', tipo: 'number', min: 1, max: 10, defaultVal: 5 }
+      { nombre: 'anios', label: 'Horizonte (años)', tipo: 'number', min: 1, max: 15, defaultVal: 5 }
     ],
     columnas: [
       { key: 'HATO_ZONA', label: 'Unidad de Manejo (Hato)', align: 'left', weight: 2.0 },
@@ -1222,4 +1222,18 @@ function obtenerReporte(codigo) {
   return REPORTES.find(r => r.codigo === norm) || null;
 }
 
-module.exports = { REPORTES, obtenerReporte };
+function resolverTituloReporte(reporte, parametrosUsados = {}) {
+  if (!reporte) return '';
+  if (reporte.codigo === 'C01') {
+    const n = Number(parametrosUsados.anios) || 5;
+    const unidad = n === 1 ? 'Año' : 'Años';
+    return `Proyección Logística a ${n} ${unidad} de Población de Vicuñas, Chaccu y Fibra`;
+  }
+  if (reporte.codigo === 'C08') {
+    const anio = Number(parametrosUsados.anio) || new Date().getFullYear();
+    return `Flujo de Caja Mensual (${anio}) con Saldo Acumulado y Conciliación de Reservas`;
+  }
+  return reporte.titulo;
+}
+
+module.exports = { REPORTES, obtenerReporte, resolverTituloReporte };

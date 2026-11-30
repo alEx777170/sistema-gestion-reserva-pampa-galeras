@@ -47,6 +47,19 @@ function construirQuery(paramsObj, extra = {}) {
   return qs ? `?${qs}` : ''
 }
 
+function tituloConParametros(rep, params = {}) {
+  if (!rep) return ''
+  if (rep.codigo === 'C01') {
+    const n = Number(params.anios) || 5
+    return `Proyección Logística a ${n} ${n === 1 ? 'Año' : 'Años'} de Población de Vicuñas, Chaccu y Fibra`
+  }
+  if (rep.codigo === 'C08') {
+    const anio = Number(params.anio) || 2026
+    return `Flujo de Caja Mensual (${anio}) con Saldo Acumulado y Conciliación de Reservas`
+  }
+  return rep.titulo
+}
+
 export default function Reportes() {
   const [catalogo, setCatalogo] = useState([])
   const [categoriaActiva, setCategoriaActiva] = useState('basicos')
@@ -257,7 +270,9 @@ export default function Reportes() {
                         {rep.categoria === 'control' && 'Trigger + GTT'}
                       </span>
                     </div>
-                    <div className="reporte-item-titulo">{rep.titulo}</div>
+                    <div className="reporte-item-titulo">
+                      {esActual ? tituloConParametros(rep, paramAplicados) : rep.titulo}
+                    </div>
                   </button>
                 )
               })
@@ -282,7 +297,7 @@ export default function Reportes() {
                       </span>
                     )}
                   </div>
-                  <h2>{seleccionado.titulo}</h2>
+                  <h2>{infoDatos?.titulo || tituloConParametros(seleccionado, paramAplicados)}</h2>
                   <p className="reporte-subtitulo">{seleccionado.subtitulo}</p>
 
                   <div className="reporte-tecnica-box">
