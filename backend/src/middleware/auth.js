@@ -6,18 +6,18 @@ require('dotenv').config();
 const secret = process.env.JWT_SECRET;
 
 function generateToken(payload) {
-  return jwt.sign(payload, secret, { expiresIn: '2h' });
+  return jwt.sign(payload, secret, { expiresIn: '20m' });
 }
 
 function verifyToken(req, res, next) {
   const auth = req.headers.authorization;
-  if (!auth || !auth.startsWith('Bearer ')) return res.status(401).json({ error: 'Token missing' });
+  if (!auth || !auth.startsWith('Bearer ')) return res.status(401).json({ error: 'Sesión requerida. Inicia sesión en Admin.' });
   const token = auth.slice(7);
   try {
     req.user = jwt.verify(token, secret);
     next();
   } catch (err) {
-    return res.status(401).json({ error: 'Invalid token', details: err.message });
+    return res.status(401).json({ error: 'La sesión expiró. Vuelve a iniciar sesión.', details: err.message });
   }
 }
 
